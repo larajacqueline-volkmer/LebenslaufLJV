@@ -1,725 +1,176 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lebenslauf - Lara Jacqueline Volkmer</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <style>
-        /* --- GRUNDLAGEN & VARIABLEN --- */
-        html {
-            font-size: 14.5px; /* Minimal kleiner, damit Seite 1 GARANTIERT auf ein A4-Blatt passt */
-        }
-
-        :root {
-            --bg-color: #f4f6f9;
-            --text-main: #202124;
-            --text-light: #4a4a4a;
-            --accent-line: #d1d5db; 
-            --link-color: #2b5c8f;
-            --font-main: 'Montserrat', sans-serif;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        body {
-            font-family: var(--font-main);
-            background-color: #cbd5e1;
-            color: var(--text-main);
-            line-height: 1.45; /* Etwas straffer, um Platz zu sparen */
-            display: flex;
-            flex-direction: column; 
-            align-items: center;
-            gap: 2rem; 
-            padding: 2rem 0;
-        }
-
-        /* --- ZWINGENDE A4-EINSTELLUNGEN --- */
-        .cv-page {
-            background-color: var(--bg-color);
-            width: 210mm;  /* Exakte A4 Breite */
-            height: 297mm; /* Exakte A4 Höhe */
-            max-height: 297mm; /* Verhindert das "Überlaufen" auf weitere Seiten */
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-            position: relative;
-            overflow: hidden; /* Schneidet alles ab, was das Layout sprengen würde */
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* --- HEADER --- */
-        .cv-header {
-            position: relative;
-            height: 400px; /* Minimal kompakter für mehr Platz unten */
-            background-color: var(--bg-color);
-            display: flex;
-            align-items: center;
-            border-bottom: 1px solid var(--accent-line);
-        }
-
-        .header-bg-img {
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 55%; 
-            height: 100%;
-            object-fit: cover;
-            object-position: center 15%; 
-            z-index: 1;
-        }
-
-        .header-fade-overlay {
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            z-index: 2;
-            background: 
-                linear-gradient(to right, var(--bg-color) 45%, rgba(244,246,249,0) 80%),
-                linear-gradient(to top, var(--bg-color) 0%, rgba(244,246,249,0) 15%);
-        }
-
-        .header-text {
-            position: relative;
-            z-index: 3;
-            width: 65%;
-            padding: 2rem 3rem;
-        }
-
-        .header-text h1 {
-            font-size: 2.5rem;
-            font-weight: 500;
-            line-height: 1.15;
-            margin-bottom: 0.3rem;
-            color: #1a1a1a;
-            letter-spacing: -0.5px;
-        }
-
-        .header-subtitle {
-            font-size: 0.95rem;
-            font-weight: 500;
-            color: var(--text-light);
-            margin-bottom: 1rem;
-        }
-
-        .contact-info { list-style: none; padding-left: 0; margin-top: 1rem; }
-        .contact-info li {
-            font-size: 0.8rem;
-            margin-bottom: 0.5rem;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: var(--text-light);
-            font-weight: 500;
-        }
-        .contact-info a { color: var(--text-light); text-decoration: none; }
-        .contact-icon { width: 14px; height: 14px; fill: currentColor; opacity: 0.8; }
-
-        /* --- HAUPTINHALT & VERTIKALE LINIE --- */
-        .cv-body {
-            display: flex;
-            flex: 1; 
-            padding-bottom: 1rem;
-            height: calc(100% - 400px); /* DIE MATHE STIMMT JETZT MIT DEINEM 400px HEADER ÜBEREIN! */
-        }
-
-        .left-column {
-            flex: 0 0 35%; 
-            padding: 1.5rem 1.5rem 1.5rem 2.5rem; 
-            border-right: 1px solid var(--accent-line); 
-        }
-
-        .right-column {
-            flex: 0 0 65%; 
-            padding: 1.5rem 2.5rem 1.5rem 2rem; 
-        }
-
-        /* --- HORIZONTALE TRENNLINIEN & TYPOGRAFIE --- */
-        section {
-            margin-bottom: 1.5rem;
-        }
-
-        h2 {
-            font-size: 1.05rem;
-            font-weight: 500;
-            margin-top: 0;
-            margin-bottom: 0.8rem;
-            color: #1a1a1a;
-            border-bottom: 1px solid var(--accent-line); 
-            padding-bottom: 0.4rem;
-        }
-
-        p { font-size: 0.85rem; margin-bottom: 0.8rem; color: var(--text-light); }
-        .tech-text { font-size: 0.8rem; color: var(--text-light); line-height: 1.6; }
-
-        ul { list-style-type: none; padding-left: 0; }
-        ul li {
-            font-size: 0.8rem;
-            margin-bottom: 0.5rem;
-            color: var(--text-light);
-            position: relative;
-            padding-left: 14px;
-        }
-        ul li::before {
-            content: "•";
-            position: absolute;
-            left: 0;
-            color: #1a1a1a;
-            font-weight: bold;
-        }
-
-        a { color: var(--link-color); text-decoration: none; font-size: 0.8rem; display: inline-block; margin-bottom: 0.3rem; }
-        a:hover { text-decoration: underline; }
-
-        .project-item { margin-bottom: 1.2rem; }
-        .project-title { font-weight: 600; font-size: 0.9rem; color: #1a1a1a; margin-bottom: 0.1rem; }
-        
-        .education-item { margin-bottom: 1.5rem; }
-        .education-title { font-weight: 600; font-size: 0.95rem; color: #1a1a1a; margin-bottom: 0.2rem;}
-
-        .cert-group h3 {
-            margin-top: 0;
-            color: #1a1a1a;
-            font-size: 0.95rem;
-            font-weight: 600;
-            margin-bottom: 0.8rem;
-        }
-        .cert-group { margin-bottom: 1.5rem; }
-
-        /* --- EXAKTE DRUCK-EINSTELLUNGEN --- */
-        @page {
-            size: A4 portrait;
-            margin: 0; /* Zwingt den Browser, eigene Ränder zu ignorieren */
-        }
-        
-        @media print {
-            body { 
-                background-color: white; 
-                padding: 0; 
-                margin: 0; 
-                gap: 0; 
-                display: block; 
-            }
-            .cv-page { 
-                box-shadow: none; 
-                margin: 0 !important; 
-                border: none;
-                width: 210mm !important;
-                height: 297mm !important;
-                max-height: 297mm !important;
-                page-break-after: always; /* Garantiert: Nach dieser Seite ist Schluss, nächste A4-Seite beginnt */
-                page-break-inside: avoid;
-            }
-            .cv-page-2 { 
-                page-break-after: auto; 
-            }
-            * { 
-                -webkit-print-color-adjust: exact !important; 
-                print-color-adjust: exact !important; 
-            }
-        }
-
-/* --- MOBILE RESPONSIVE DESIGN (Smartphone Anpassung) --- */
-        @media screen and (max-width: 600px) {
-            body {
-                padding: 0;
-                background-color: var(--bg-color);
-            }
-
-            .cv-page, .cv-page-2, .cv-page-3 {
-                width: 100% !important;
-                height: auto !important;
-                max-height: none !important;
-                box-shadow: none;
-                margin: 0;
-                display: flex;
-                flex-direction: column;
-            }
-
-            /* --- HEADER BLEIBT WIE AUF DEM LAPTOP (Bild rechts, voll sichtbar) --- */
-            /* Wir machen ihn nur minimal niedriger und die Schrift etwas kleiner, damit es aufs Handy passt */
-            .cv-header {
-                height: 320px; 
-            }
-
-            .header-text {
-                width: 75%; /* Etwas breiter gezogen, damit dein Text Platz hat */
-                padding: 1.5rem 1rem;
-            }
-
-            .header-text h1 {
-                font-size: 1.7rem; 
-            }
-
-            .header-subtitle {
-                font-size: 0.85rem;
-            }
-
-            /* --- HAUPTINHALT: Spalten untereinander --- */
-            .cv-body {
-                display: flex;
-                flex-direction: column; 
-                height: auto;
-            }
-
-            .left-column {
-                width: 100%;
-                flex: none;
-                padding: 1.5rem 1.5rem 0.5rem 1.5rem; /* Weniger Abstand unten */
-                border-right: none;
-                border-bottom: 2px solid var(--accent-line); 
-            }
-
-            .right-column {
-                width: 100%;
-                flex: none;
-                padding: 1.5rem;
-            }
-
-            /* --- TEXT-RETTUNG FÜR LANGE LINKS --- */
-            /* Zwingt das Handy dazu, deine langen GitHub/LinkedIn-Links sauber umzubrechen */
-            p, li, a, .tech-text, .header-subtitle {
-                word-wrap: break-word !important;
-                overflow-wrap: break-word !important;
-                word-break: break-word !important;
-                white-space: normal !important;
-            }
-
-            .contact-info li {
-                display: flex;
-                align-items: flex-start;
-                gap: 8px;
-            }
-        }
-
-    
-/* --- STUDIENSTAND-SEITE (ergänzt, bestehende CV-Seiten unverändert) --- */
-.cv-page-3 .cv-header { height: 400px; min-height: 400px; flex-shrink: 0; }
-.cv-page-3 .header-bg-img { width: 55%; height: 100%; object-fit: cover; object-position: center 15%; }
-.cv-page-3 .header-text { width: 70%; }
-.cv-page-3 .cv-body { height: calc(100% - 400px); }
-.cv-page-3 .left-column { flex: 0 0 35%; }
-.cv-page-3 .right-column { flex: 0 0 65%; }
-.cv-page-3 .study-stat { margin-bottom: 1.25rem; }
-.cv-page-3 .study-stat-label { font-size: .8rem; color: var(--link-color); font-weight: 600; }
-.cv-page-3 .study-stat-value { font-size: 1.35rem; font-weight: 600; color: #202124; }
-.cv-page-3 .study-stat-note { font-size: .75rem; color: var(--text-light); }
-.cv-page-3 .study-progress-track { height: 10px; background: #dce2eb; border-radius: 999px; overflow: hidden; margin: .5rem 0; }
-.cv-page-3 .study-progress-fill { height: 100%; width: 11.111%; background: #6f89b3; border-radius: 999px; }
-.cv-page-3 .study-module { border-bottom: 1px solid var(--accent-line); padding: .8rem 0; }
-.cv-page-3 .study-module:last-child { border-bottom: 0; }
-.cv-page-3 .study-module-top { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
-.cv-page-3 .study-module-name { font-weight: 600; color: #202124; font-size: .9rem; }
-.cv-page-3 .study-grade { font-weight: 600; color: #202124; white-space: nowrap; }
-.cv-page-3 .study-module-meta { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-top: .2rem; font-size: .75rem; color: var(--text-light); }
-.cv-page-3 .study-summary { background: #e7edf5; border-radius: 6px; padding: .8rem 1rem; margin: .8rem 0 1rem; }
-@media print {
-  /* Keine leere Seite zwischen Lebenslauf und Studienübersicht erzeugen */
-  .cv-page-2 { page-break-after: auto !important; break-after: auto !important; }
-  .cv-page-3 { page-break-before: auto !important; break-before: auto !important; page-break-after: auto !important; break-after: auto !important; }
-}
-@media screen and (max-width: 600px) {
-  .cv-page-3 { height: auto !important; max-height: none !important; overflow: visible !important; }
-  .cv-page-3 .cv-header { height: 320px; min-height: 320px; }
-  .cv-page-3 .header-bg-img { display: block !important; visibility: visible !important; opacity: 1 !important; width: 55%; height: 100%; object-fit: cover; object-position: center 15%; }
-  .cv-page-3 .header-fade-overlay { display: block; }
-  .cv-page-3 .header-text { width: 75%; padding: 1.5rem 1rem; }
-  .cv-page-3 .header-text h1 { font-size: 1.7rem; }
-  .cv-page-3 .cv-body { height: auto; flex-direction: column; }
-  .cv-page-3 .left-column, .cv-page-3 .right-column { width: 100%; flex: none; }
-}
-
-
-/* --- KORREKTUR: ERSTE CV-SEITE, PROJEKTE VOLLSTÄNDIG SICHTBAR --- */
-body > .cv-page:first-child .cv-header {
-    height: 330px;
-    min-height: 330px;
-    flex-shrink: 0;
-}
-body > .cv-page:first-child .cv-body {
-    min-height: 0;
-    flex: 1 1 auto;
-}
-body > .cv-page:first-child .right-column {
-    padding-top: 1.1rem;
-    padding-bottom: 1rem;
-}
-body > .cv-page:first-child section {
-    margin-bottom: .85rem;
-}
-body > .cv-page:first-child .project-item {
-    margin-bottom: .55rem;
-}
-body > .cv-page:first-child .project-title {
-    font-size: .86rem;
-    line-height: 1.25;
-}
-body > .cv-page:first-child .project-item a {
-    font-size: .72rem;
-    line-height: 1.25;
-    margin-bottom: .12rem;
-    overflow-wrap: anywhere;
-}
-body > .cv-page:first-child .project-item ul li {
-    font-size: .76rem;
-    line-height: 1.28;
-    margin-bottom: .18rem;
-}
-@media print {
-    body > .cv-page:first-child {
-        overflow: hidden;
-        break-after: page;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Digitaler Lebenslauf von Lara Jacqueline Volkmer: Frontend, UX/UI, ausgewählte Webprojekte, Ausbildung und Berufspraxis.">
+  <title>Digitaler Lebenslauf | Lara Jacqueline Volkmer</title>
+  <link rel="canonical" href="https://larajacqueline-volkmer.github.io/LebenslaufLJV/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:light;--ink:#172332;--muted:#425266;--link:#174f78;--line:#b6c4d2;--paper:#fff;--hero:#eef0f4;--back:#e6ebf2}
+    *{box-sizing:border-box}
+    body{margin:0;padding:clamp(0px,3vw,2rem);background:var(--back);color:var(--ink);font:500 1rem/1.53 Montserrat,system-ui,sans-serif}
+    .sheet{background:var(--paper);max-width:980px;margin:auto;box-shadow:0 12px 40px #17233219;border-radius:12px;overflow:hidden}
+    .hero{position:relative;display:grid;align-items:center;min-height:320px;background:var(--hero);isolation:isolate}
+    .portrait{position:absolute;inset:0 0 0 auto;width:55%;z-index:-1;margin:0}
+    .portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 24%}
+    .portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,var(--hero),transparent 33%),linear-gradient(to top,var(--hero),transparent 24%)}
+    .heading{padding:2.1rem clamp(1.2rem,4.6vw,2.85rem);max-width:69%}
+    .eyebrow{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--link);margin:0 0 .45rem}
+    h1{font-size:clamp(2rem,5vw,3.35rem);line-height:1.04;letter-spacing:-.043em;font-weight:800;margin:0 0 .65rem}
+    .role{font-weight:750;margin:0 0 .7rem;max-width:23em}
+    .location{color:var(--muted);font-size:.91rem;margin:0 0 .5rem}
+    .links{display:flex;flex-wrap:wrap;gap:.45rem 1rem}
+    a{color:var(--link);font-weight:700;text-decoration-thickness:.08em;text-underline-offset:.2em}
+    a:hover{text-decoration-thickness:.15em}
+    a:focus-visible,summary:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+    .body{padding:1.65rem clamp(1.2rem,4.6vw,2.85rem) 2rem}
+    .intro{color:var(--muted);max-width:75ch;margin:0 0 1.4rem}
+    .columns{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:1.35rem}
+    .side{border-left:1px solid var(--line);padding-left:1.15rem}
+    section{margin:0 0 1.25rem}
+    section:last-child{margin-bottom:0}
+    h2{border-bottom:1px solid var(--line);font-size:1.08rem;line-height:1.3;padding:0 0 .34rem;margin:0 0 .6rem;font-weight:800}
+    h3{font-size:.94rem;line-height:1.32;margin:0 0 .16rem;font-weight:750}
+    p,ul{margin:0 0 .5rem}
+    .entry{margin:0 0 .78rem}
+    .entry:last-child{margin-bottom:0}
+    .entry p,.side li,.side p,.education p{font-size:.89rem;color:var(--muted)}
+    .entry .links{font-size:.83rem;margin-top:.25rem}
+    .side ul{padding:0 0 0 1.02em}
+    .side li+li{margin-top:.22rem}
+    .education p{margin-bottom:.24rem}
+    summary{color:var(--link);font-size:.84rem;font-weight:700;cursor:pointer;margin-top:.3rem}
+    details ul{padding-left:1.2em;margin-top:.5rem;font-size:.84rem;color:var(--muted)}
+    @media(max-width:740px){
+      .hero{min-height:278px}
+      .heading{max-width:72%}
+      .portrait{width:53%}
+      .portrait::after{background:linear-gradient(to right,var(--hero),transparent 42%),linear-gradient(to top,var(--hero),transparent 25%)}
     }
-    body > .cv-page:first-child .cv-header {
-        height: 330px !important;
-        min-height: 330px !important;
+    @media(max-width:595px){
+      body{padding:0}.sheet{border-radius:0}.hero{grid-template-columns:minmax(0,1fr) clamp(108px,31vw,158px);gap:.5rem;align-items:center;min-height:0;padding:1.25rem 1.15rem}
+      .heading{grid-column:1;grid-row:1;max-width:none;padding:0}
+      .portrait{position:relative;inset:auto;width:auto;height:auto;grid-column:2;grid-row:1;overflow:hidden;border-radius:.65rem}
+      .portrait::after{display:none}.portrait img{aspect-ratio:3/4;object-position:51% center}
+      h1{font-size:clamp(1.4rem,5.6vw,2.3rem)}.role,.location,.links{font-size:.83rem}
+      .links{gap:.42rem .7rem}.columns{grid-template-columns:minmax(0,1fr);gap:1.25rem}
+      .side{border-left:0;border-top:1px solid var(--line);padding:1.2rem 0 0}
     }
-}
-
-
-/* --- DRUCKLAYOUT: EXAKT DREI A4-SEITEN OHNE ZWISCHENLEERSEITE --- */
-@page {
-    size: A4 portrait;
-    margin: 0;
-}
-@media print {
-    html, body {
-        margin: 0 !important;
-        padding: 0 !important;
-        height: auto !important;
-        display: block !important;
+    @page{size:A4 portrait;margin:8mm}
+    @media print{
+      body{background:#fff;font-size:10pt;padding:0}
+      .sheet{max-width:none;border-radius:0;box-shadow:none}
+      .hero{min-height:47mm;grid-template-columns:1fr;padding:0}
+      .portrait{position:absolute;inset:0 0 0 auto;width:50%;height:100%;border-radius:0;display:block}
+      .portrait::after{display:block}.portrait img{object-position:center 25%}
+      .heading{max-width:69%;padding:5mm 8mm}.eyebrow{font-size:7.5pt;margin-bottom:2mm}
+      h1{font-size:23pt;margin-bottom:2mm}.role,.location{font-size:9pt;margin-bottom:2mm}.heading .links{font-size:8pt}
+      .body{padding:5mm 8mm 0}.intro{margin-bottom:4mm}.columns{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:4mm}
+      .side{padding:0 0 0 4mm;border:0;border-left:1px solid var(--line)}
+      h2{font-size:10pt;margin-bottom:1.5mm}h3{font-size:8.7pt}.entry p,.side li,.side p,.education p,.entry .links{font-size:8pt}
+      .entry{margin-bottom:2.5mm}.entry,.side section{break-inside:avoid}
+      .entry .links{margin-top:0}section{margin-bottom:4mm}
+      *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
     }
-    body > .cv-page,
-    body > .cv-page-2,
-    body > .cv-page-3 {
-        box-sizing: border-box !important;
-        width: 210mm !important;
-        height: 297mm !important;
-        min-height: 0 !important;
-        max-height: 297mm !important;
-        margin: 0 !important;
-        border: 0 !important;
-        box-shadow: none !important;
-        overflow: hidden !important;
-        break-before: auto !important;
-        page-break-before: auto !important;
-        break-inside: auto !important;
-        page-break-inside: auto !important;
-    }
-    body > .cv-page:first-child,
-    body > .cv-page-2 {
-        break-after: page !important;
-        page-break-after: always !important;
-    }
-    body > .cv-page-3 {
-        break-after: auto !important;
-        page-break-after: auto !important;
-    }
-    * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-    }
-}
-</style>
-
-    
+  </style>
 </head>
 <body>
-
-    <div class="cv-page">
-        
-        <header class="cv-header">
-            <img src="profilbild.jpg" alt="Profilbild" class="header-bg-img">
-            <div class="header-fade-overlay"></div>
-            
-            <div class="header-text">
-                <h1>Lara Jacqueline<br>Volkmer</h1>
-                <p class="header-subtitle">Digital Product & UX | Frontend (Web) | AI Workflows</p>
-                
-                <ul class="contact-info">
-                    <li>
-                        <svg class="contact-icon" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                        <a href="https://www.instagram.com/laara.jv" ></a>https://www.instagram.com/laara.jv</a>
-                    </li>
-                    <li>
-                        <svg class="contact-icon" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
-                        <a href="https://larajacqueline-volkmer.github.io/">https://larajacqueline-volkmer.github.io/</a>
-                    </li>
-                    <li>
-                        <svg class="contact-icon" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                        <a href="https://www.linkedin.com/in/lara-jacqueline-volkmer-aa9067254/" target="_blank">https://www.linkedin.com/in/lara-jacqueline-volkmer-aa9067254/</a>
-                    </li>
-                </ul>
+  <div class="sheet">
+    <header class="hero">
+      <figure class="portrait"><img src="profilbild.jpg" width="1439" height="1440" alt="Porträt von Lara Jacqueline Volkmer"></figure>
+      <div class="heading">
+        <p class="eyebrow">Digitaler Lebenslauf</p>
+        <h1>Lara Jacqueline<br>Volkmer</h1>
+        <p class="role">Creative Developer · Frontend &amp; UX/UI</p>
+        <p class="location">Würselen bei Aachen</p>
+        <nav class="links" aria-label="Profile und Kontakt">
+          <a href="https://larajacqueline-volkmer.github.io/">Portfolio</a>
+          <a href="https://github.com/larajacqueline-volkmer">GitHub</a>
+          <a href="https://www.linkedin.com/in/lara-jacqueline-volkmer-aa9067254/">LinkedIn</a>
+        </nav>
+      </div>
+    </header>
+    <main class="body">
+      <p class="intro">Ich entwerfe und entwickle Weboberflächen mit klarer Navigation und responsivem Layout. Meine Projekte reichen von einer Website mit integriertem Medienplayer bis zu Lern-Apps und interaktiven Spielen.</p>
+      <div class="columns">
+        <div>
+          <section aria-labelledby="projekte">
+            <h2 id="projekte">Web- und UX/UI-Projekte</h2>
+            <article class="entry">
+              <h3>MindBridge · Konzeptwebsite</h3>
+              <p>Responsives Frontend mit Produktkarten und integriertem Medienplayer. Konzeption, UX/UI und Umsetzung in HTML, CSS und JavaScript. Hochschulprojekt, Note 1,3.</p>
+              <div class="links"><a href="https://larajacqueline-volkmer.github.io/mindbridge-website/" aria-label="MindBridge Live-Demo">Live-Demo</a><a href="https://github.com/larajacqueline-volkmer/mindbridge-website" aria-label="MindBridge Quellcode">Quellcode</a></div>
+            </article>
+            <article class="entry">
+              <h3>Memoria · Progressive Web App</h3>
+              <p>Lern-App mit Karteikarten, Abfragemodus, Statistiken und Sprachausgabe im Browser.</p>
+              <div class="links"><a href="https://larajacqueline-volkmer.github.io/studio-apps/memoria/" aria-label="Memoria Live-Demo">Live-Demo</a><a href="https://github.com/larajacqueline-volkmer/memoria-by-ljv" aria-label="Memoria Quellcode">Quellcode</a></div>
+            </article>
+            <article class="entry">
+              <h3>Neon Block Jump · Browserspiel</h3>
+              <p>Spiel mit Sprüngen, Plattformkollisionen und Level-Fortschritt, umgesetzt mit JavaScript und p5.js.</p>
+              <div class="links"><a href="https://larajacqueline-volkmer.github.io/neon-block-jump-by-ljv/" aria-label="Neon Block Jump Live-Demo">Live-Demo</a><a href="https://github.com/larajacqueline-volkmer/neon-block-jump-by-ljv" aria-label="Neon Block Jump Quellcode">Quellcode</a></div>
+            </article>
+          </section>
+          <section class="education" aria-labelledby="ausbildung">
+            <h2 id="ausbildung">Studium und Ausbildung</h2>
+            <div class="entry">
+              <h3>Seit 09/2022 · Medieninformatik</h3>
+              <p>IU Internationale Hochschule, Fernstudium. Bachelor of Science angestrebt.</p>
             </div>
-        </header>
-
-        <div class="cv-body">
-            <aside class="left-column">
-                <section>
-                    <h2>Kernkompetenzen</h2>
-                    <ul>
-                        <li>HTML, CSS, JavaScript (Grundlagen & praktische Anwendung)</li>
-                        <li>Entwicklung einfacher Webanwendungen und interaktiver Logiken</li>
-                        <li>UX-Grundverständnis & strukturierte Nutzerführung</li>
-                        <li>Umsetzung von Webprojekten (inkl. Progressive Web Apps)</li>
-                        <li>Umgang mit AI-Tools und  Anwendung von Prompt Engineering</li>
-                      
-                    </ul>
-                </section>
-
-                <section>
-                    <h2>Technologien</h2>
-                    <div class="tech-text">
-                        HTML · CSS · JavaScript · Figma · Canva  · Netlify · AI Tools · Prompt Engineering
-                    </div>
-                </section>
-
-                <section>
-                    <h2>Sprachen</h2>
-                    <ul>
-                        <li>Deutsch – Muttersprache</li>
-                        <li>Englisch – Fortgeschritten</li>
-                    </ul>
-                </section>
-            </aside>
-
-            <main class="right-column">
-                <section>
-                    <h2>Kurzprofil</h2>
-                    <p>UX- und produktorientierte Medieninformatik-Studentin mit Fokus auf Webentwicklung, Nutzerführung und strukturierte digitale Lösungen.<br>Ich entwickle funktionale Webanwendungen und verbinde UX, Frontend und AI-gestützte Workflows zu klaren, gerne nutzbaren Produkten.</p>
-                </section>
-
-                <section>
-                    <h2>Projekte & Praxis</h2>
-                    
-                        <section>
-    <h2>GitHub Repositories</h2>
-    <div class="project-item">
-        <div class="project-title">Code & Entwicklungs-Projekte</div>
-        <a href="https://github.com/larajacqueline-volkmer?tab=repositories" target="_blank">github.com/larajacqueline-volkmer ↗</a>
-        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.3rem;">
-            Eine vollständige Übersicht meiner öffentlichen Quellcodes und Webanwendungen auf Github.
-        </p>
-    </div>
-</section>
-
-                    <div class="project-item">
-    <div class="project-title">MindBridge – Fiktive Firmenwebsite (Uni-Projekt)</div>
-    <a href="https://larajacqueline-volkmer.github.io/mindbridge-website/" target="_blank">https://larajacqueline-volkmer.github.io/mindbridge-website/ ↗</a>
-    <ul>
-        <li>Erfolgreich abgeschlossenes Universitätsprojekt, bewertet mit der Note 1,3 (94/100 Punkten)</li>
-        <li>Eigenverantwortliche Konzeption, UX/UI-Design und Ausarbeitung einer klaren Nutzerführung</li>
-        <li>Technische Umsetzung und Frontend-Entwicklung der Plattform</li>
-    </ul>
-</div>
-
-
-                    <div class="project-item">
-                        <div class="project-title">Digital Product Portfolio – UX, Web & AI Projekte</div>
-                        <a href="https://larajacqueline-volkmer.github.io" target="_blank">https://larajacqueline-volkmer.github.io ↗</a>
-                        <ul>
-                            <li>Konzeption und Entwicklung einer strukturierten Portfolio-Webseite</li>
-                            <li>Integration von Text-, Bild- und AI-generierten Inhalten</li>
-                            <li>Fokus auf klare Nutzerführung und modulare Struktur</li>
-                            <li>Deployment und Testing über Netlify & Github</li>
-                        </ul>
-                    </div>
-
-                    <div class="project-item">
-                        <div class="project-title">Memoria – AI-gestützte Learning Plattform (PWA)</div>
-                        <a href="https://larajacqueline-volkmer.github.io/memoria-by-ljv/" target="_blank">https://larajacqueline-volkmer.github.io/memoria-by-ljv/ ↗</a>
-                        <ul>
-                            <li>Entwicklung einer modularen Lernplattform mit Fokus auf UX und strukturierte User Flows</li>
-                            <li>Integration von PDF-Import und Text-to-Speech-Funktion</li>
-                            <li>Aufbau einer interaktiven Abfrage-Logik zur Wissensfestigung</li>
-                            <li>Umsetzung als Progressive Web App (HTML, CSS, JavaScript)</li>
-                        </ul>
-                    </div>
-
-
-                    <div class="project-item">
-                        <div class="project-title">Neon Block Jump – Browserbasiertes Game</div>
-                        <a href="https://larajacqueline-volkmer.github.io/neon-block-jump-by-ljv/" target="_blank">https://larajacqueline-volkmer.github.io/neon-block-jump-by-ljv/ ↗</a>
-                        <ul>
-                            <li>Entwicklung eines interaktiven Spiels mit JavaScript</li>
-                            <li>Implementierung von Bewegungs-, Kollisions- und Eventlogik</li>
-                            <li>Strukturierte Codebasis zur Erweiterbarkeit und Anpassung</li>
-                        </ul>
-                    </div>
-                </section>
-            </main>
-        </div>
-    </div>
-
-    <div class="cv-page cv-page-2">
-        
-        <header class="cv-header">
-            <img src="profilbild.jpg" alt="Profilbild" class="header-bg-img">
-            <div class="header-fade-overlay"></div>
-            
-            <div class="header-text">
-                <h1>Lara Jacqueline<br>Volkmer</h1>
-                <p class="header-subtitle">Digital Product & UX | Frontend (Web) | AI Workflows</p>
-                
-                <ul class="contact-info">
-                    <li>
-                        <svg class="contact-icon" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                        volkmer.lara@gmail.com
-                    </li>
-                    <li>
-                        <svg class="contact-icon" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
-                        <a href="https://larajacqueline-volkmer.github.io">https://larajacqueline-volkmer.github.io</a>
-                    </li>
-                    <li>
-                        <svg class="contact-icon" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                        <a href="https://www.linkedin.com/in/lara-jacqueline-volkmer-aa9067254/">https://www.linkedin.com/in/lara-jacqueline-volkmer-aa9067254//<a>
-                    </li>
-                </ul>
+            <div class="entry">
+              <h3>2018 bis 2020 · Ausbildung zur Erzieherin</h3>
+              <p>Käthe-Kollwitz-Berufskolleg und AkiFa e. V., ohne Abschluss.</p>
             </div>
-        </header>
-
-        <div class="cv-body">
-            
-            <aside class="left-column">
-                <section>
-                    <h2>Interessen</h2>
-                    <ul>
-                        <li>Generative KI zur Entwicklung digitaler Produkte</li>
-                        <li>Lernsysteme & Gamification</li>
-                        <li>Kreative Webprojekte</li>
-                        <li>Hörbücher & digitale Wissensformate</li>
-                    </ul>
-                </section>
-            </aside>
-
-            <main class="right-column">
-                <section>
-                    <h2>Ausbildung</h2>
-                    <div class="education-item">
-                        <div class="education-title">Bachelor of Science – Medieninformatik (2022-laufend)</div>
-                        <p style="margin-bottom: 0.5rem; color: #1a1a1a;">IU Internationale Hochschule</p>
-                        <p>Schwerpunkte: Medienpsychologie, Design-Thinking</p>
-                                 <div class="education-item">
-                        <div class="education-title">Fachhochschulreife (2018)</div>
-                        <p style="margin-bottom: 0.5rem; color: #1a1a1a;">Gustav-Heinemann-Gesamtschule Alsdorf</p>
-                        <p>Schwerpunkte: Deutsch und Pädagogik</p>
-                    </div>
-                    </div>
-                </section>
-
-                <section>
-                    <h2>Zertifikate</h2>
-                    
-                    <div class="cert-group">
-                        <h3>LinkedIn Learning</h3>
-                        <ul>
-                            <li>KI-Agenten verstehen und nutzen im Business-Alltag</li>
-                            <li>Multimodales Prompting in ChatGPT</li>
-                            <li>KI-Produktivitätsbooster für Arbeit und Karriere</li>
-                            <li>Microsoft 365 Copilot kennenlernen</li>
-                            <li>Die Zukunft des Lernens am Arbeitsplatz (KI-gestützte Kompetenzentwicklung)</li>
-                        </ul>
-                    </div>
-                        
-                    <div style="display: flex; gap: 4rem;">
-                        <div class="cert-group">
-                            <h3>Mimo</h3>
-                            <ul>
-                                <li>HTML – Grundlagen der Webentwicklung</li>
-                            </ul>
-                        </div>
-
-                        <div class="cert-group">
-                            <h3>Udemy</h3>
-                            <ul>
-                                <li>Apps erstellen ohne Programmieren</li>
-                            </ul>
-                        </div>
-                    </div>
-                </section>
-            </main>
-
-        </div>
-    </div>
-
-
-    <div class="cv-page cv-page-3">
-        <header class="cv-header">
-            <img src="profilbild.jpg" alt="Profilbild" class="header-bg-img">
-            <div class="header-fade-overlay"></div>
-            <div class="header-text">
-                <h1>Lara Jacqueline<br>Volkmer</h1>
-                <p class="header-subtitle">Digital Product &amp; UX | Frontend (Web) | AI Workflows</p>
-                <ul class="contact-info">
-                    <li>✉ volkmer.lara@gmail.com</li>
-                    <li>◎ <a href="https://larajacqueline-volkmer.github.io">larajacqueline-volkmer.github.io</a></li>
-                    <li>in <a href="https://www.linkedin.com/in/lara-jacqueline-volkmer-aa9067254/">LinkedIn-Profil</a></li>
-                </ul>
+            <div class="entry">
+              <h3>2018 · Fachhochschulreife vollständig erworben</h3>
+              <p><strong>Schulischer Teil:</strong> Gustav-Heinemann-Gesamtschule Alsdorf (2017).</p>
+              <p><strong>Praktischer Teil:</strong> Gesundheit und Soziales. Kita Kinderinsel, Jülich, und Städtisches Familienzentrum Florianstraße, Alsdorf (2017 bis 2018).</p>
+              <p>Zuerkannt durch die Bezirksregierung Köln.</p>
             </div>
-        </header>
-        <div class="cv-body">
-            <aside class="left-column">
-                <section>
-                    <h2>Übersicht</h2>
-                    <div class="study-stat">
-                        <div class="study-stat-label">ECTS</div>
-                        <div class="study-stat-value">20 / 180</div>
-                        <div class="study-stat-note">Aktueller Stand</div>
-                    </div>
-                    <div class="study-stat">
-                        <div class="study-stat-label">Durchschnitt</div>
-                        <div class="study-stat-value">2,0</div>
-                        <div class="study-stat-note">Gesamtnote laut Transcript</div>
-                    </div>
-                    <div class="study-stat">
-                        <div class="study-stat-label">Abgeschlossen</div>
-                        <div class="study-stat-value">4 Module</div>
-                        <div class="study-stat-note">jeweils 5 ECTS</div>
-                    </div>
-                </section>
-                <section>
-                    <h2>Prüfungsfortschritt</h2>
-                    <div class="study-progress-track"><div class="study-progress-fill"></div></div>
-                    <p>20 / 180 ECTS erreicht (11,1 %)</p>
-                </section>
-            </aside>
-            <main class="right-column">
-                <section>
-                    <h2>Studienstand</h2>
-                    <div class="education-title">Bachelor of Science – Medieninformatik</div>
-                    <p>IU Internationale Hochschule</p>
-                    <ul>
-                        <li>Studienmodell: Fernstudium / 100 % online</li>
-                        <li>Studienbeginn: 01.09.2022</li>
-                        <li>Aktuell: 20 / 180 ECTS (Gesamtnote: Ø 2,0)</li>
-                        <li>Stand des Nachweises: 29.10.2026</li>
-                    </ul>
-                </section>
-                <section>
-                    <h2>Abgeschlossene Module</h2>
-                    <div class="study-module">
-                        <div class="study-module-top"><div class="study-module-name">Grundlagen der industriellen Softwaretechnik</div><div class="study-grade">1,3</div></div>
-                        <div class="study-module-meta"><span>Modul: IGIS01</span><span>Prüfung: 11.12.2022</span><span>5 ECTS</span></div>
-                    </div>
-                    <div class="study-module">
-                        <div class="study-module-top"><div class="study-module-name">Projekt: Design Thinking</div><div class="study-grade">1,7</div></div>
-                        <div class="study-module-meta"><span>Modul: DLBINGDT01</span><span>Prüfung: 22.09.2025</span><span>5 ECTS</span></div>
-                    </div>
-                    <div class="study-module">
-                        <div class="study-module-top"><div class="study-module-name">Projekt Medieninformatik</div><div class="study-grade">1,3</div></div>
-                        <div class="study-module-meta"><span>Modul: DLBMIPMI01</span><span>Prüfung: 27.07.2026</span><span>5 ECTS</span></div>
-                    </div>
-                    <div class="study-module">
-                        <div class="study-module-top"><div class="study-module-name">Medienpsychologie</div><div class="study-grade">4,0</div></div>
-                        <div class="study-module-meta"><span>Modul: DLBMIMPS01</span><span>Prüfung: 24.03.2025</span><span>5 ECTS</span></div>
-                    </div>
-                </section>
-                <div class="study-summary"><strong>Gesamt: Ø 2,0 · 20 ECTS</strong><p>Angaben laut Transcript of Records vom 29.10.2026.</p></div>
-            </main>
+          </section>
         </div>
-    </div>
-
+        <aside class="side" aria-label="Kenntnisse und Berufspraxis">
+          <section aria-labelledby="praxis">
+            <h2 id="praxis">Berufspraxis</h2>
+            <h3>09/2026 bis 11/2026 · Amazon</h3>
+            <p>Sortiermitarbeiterin im Schichtbetrieb.</p>
+          </section>
+          <section aria-labelledby="kenntnisse">
+            <h2 id="kenntnisse">Kenntnisse</h2>
+            <ul>
+              <li>HTML, CSS und JavaScript</li>
+              <li>Responsive Layouts und Nutzerführung</li>
+              <li>Progressive Web Apps und p5.js</li>
+              <li>GitHub, GitHub Pages und Figma-Grundlagen</li>
+            </ul>
+          </section>
+          <section aria-labelledby="weiterbildungen">
+            <h2 id="weiterbildungen">Weiterbildungen</h2>
+            <ul>
+              <li>HTML (Mimo)</li>
+              <li>KI-Agenten im Business-Alltag (LinkedIn Learning)</li>
+              <li>Multimodales Prompting in ChatGPT (LinkedIn Learning)</li>
+            </ul>
+          </section>
+          <section aria-labelledby="sprachen">
+            <h2 id="sprachen">Sprachen</h2>
+            <ul>
+              <li>Deutsch · Muttersprache</li>
+              <li>Englisch · B2 laut Schulzeugnis</li>
+            </ul>
+          </section>
+          <section aria-labelledby="teilzeit">
+            <h2 id="teilzeit">Gesuchte Stelle</h2>
+            <p>Teilzeit im Bereich Frontend oder UX/UI. Remote in Deutschland oder hybrid im Raum Aachen.</p>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
 </body>
 </html>
