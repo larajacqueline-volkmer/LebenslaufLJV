@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Digitaler Lebenslauf von Lara Jacqueline Volkmer: Frontend, UX/UI, ausgewählte Webprojekte, Ausbildung und Berufspraxis.">
-  <title>Digitaler Lebenslauf | Lara Jacqueline Volkmer</title>
+  <meta name="description" content="Digitale Bewerbungsmappe von Lara Jacqueline Volkmer: Frontend, UX/UI, ausgewählte Webprojekte, Ausbildung und Berufspraxis.">
+  <title>Digitale Bewerbungsmappe | Lara Jacqueline Volkmer</title>
   <link rel="canonical" href="https://larajacqueline-volkmer.github.io/LebenslaufLJV/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,6 +76,48 @@
       .entry .links{margin-top:0}section{margin-bottom:4mm}
       *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
     }
+  
+  /* Digitale Ausgabe der drei redaktionellen Seiten der Bewerbungsmappe. */
+  [hidden]{display:none!important}
+  .sheet{max-width:1000px}
+  .sheet-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;padding:.75rem clamp(1.2rem,4.6vw,2.85rem);background:#f4f7fa;border-block:1px solid var(--line)}
+  .sheet-nav a{min-width:0;display:flex;align-items:center;gap:.45rem;min-height:44px;font-size:.86rem;text-decoration:none;padding:.48rem .6rem;border:1px solid transparent;border-radius:.42rem}
+  .sheet-nav a:hover,.sheet-nav a[aria-current="page"]{background:#e2edf7;border-color:#a6bfd4;text-decoration:none}
+  .sheet-nav .num{font-size:.77em;font-weight:800;font-variant-numeric:tabular-nums;color:#385976}
+  .panel{scroll-margin-top:1rem}
+  .section-title{font-size:clamp(1.5rem,4vw,2.1rem);letter-spacing:-.03em;line-height:1.16;margin:.1rem 0 .58rem}
+  .view-intro{max-width:67ch;color:var(--muted);margin:0 0 1.15rem}
+  .work-history{background:#eff5fa;border-left:3px solid #32658b;border-radius:.32rem;padding:.7rem 1rem;margin:0 0 1.18rem;display:grid;gap:.06rem}
+  .work-history small{color:#264c6d;font-size:.72rem;letter-spacing:.085em;text-transform:uppercase;font-weight:800}
+  .work-history p{font-size:.88rem;color:var(--muted);margin:0}
+  .entry .links{gap:.65rem}
+  .samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-bottom:1.2rem}
+  .sample-card{display:flex;min-width:0;flex-direction:column;border:1px solid var(--line);border-radius:.65rem;overflow:hidden;background:#fff}
+  .card-image,.cv-tile{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;background:#e7eef6}
+  .cv-tile{display:flex;gap:.75rem;padding:1.1rem;align-items:center;justify-content:center;color:#204364}
+  .cv-tile span:first-child{background:#254f72;color:#fff;padding:.62rem;border-radius:.4rem;font-weight:800}
+  .document-lines{font-size:clamp(.95rem,2.5vw,1.3rem);font-weight:800;line-height:1.12}
+  .sample-copy{display:flex;flex-direction:column;flex:1;padding:.9rem 1rem}
+  .sample-copy h3{font-size:1.06rem;margin:.13rem 0 .4rem}
+  .sample-copy p:not(.eyebrow){font-size:.9rem;color:var(--muted)}
+  .sample-copy .links{font-size:.85rem;margin-top:auto;padding-top:.28rem}
+  .map-footer{display:flex;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;border-top:1px solid var(--line);padding:.9rem clamp(1.2rem,4.6vw,2.85rem);background:#f7f9fc;font-size:.82rem;color:var(--muted)}
+  @media(max-width:595px){
+    .sheet-nav{gap:.2rem;padding:.45rem .65rem}
+    .sheet-nav a{display:block;padding:.42rem .25rem;text-align:center;font-size:.76rem;overflow-wrap:normal}
+    .sheet-nav .num{display:block}
+    .samples{grid-template-columns:minmax(0,1fr)}
+  }
+  @media print{
+    .sheet{overflow:visible}.sheet-nav,.map-footer{display:none!important}
+    .panel[hidden]{display:block!important}
+    .panel+.panel{break-before:page}
+    .section-title{font-size:17pt}.work-history{margin-bottom:3mm;padding:2mm 3mm}
+    .samples{grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm}
+    .sample-card{break-inside:avoid}
+    .sample-copy p:not(.eyebrow),.sample-copy .links{font-size:8pt}
+    .sample-copy{padding:3mm}
+  }
   </style>
 </head>
 <body>
@@ -83,9 +125,9 @@
     <header class="hero">
       <figure class="portrait"><img src="profilbild.jpg" width="1439" height="1440" alt="Porträt von Lara Jacqueline Volkmer"></figure>
       <div class="heading">
-        <p class="eyebrow">Digitaler Lebenslauf</p>
+        <p class="eyebrow">Digitale Bewerbungsmappe</p>
         <h1>Lara Jacqueline<br>Volkmer</h1>
-        <p class="role">Creative Developer · Frontend &amp; UX/UI</p>
+        <p class="role">UX/UI Design und Frontend</p>
         <p class="location">Würselen bei Aachen</p>
         <nav class="links" aria-label="Profile und Kontakt">
           <a href="https://larajacqueline-volkmer.github.io/">Portfolio</a>
@@ -94,83 +136,92 @@
         </nav>
       </div>
     </header>
+
+    <nav class="sheet-nav" aria-label="Seiten der Bewerbungsmappe">
+      <a href="#lebenslauf" data-map-link aria-current="page"><span class="num" aria-hidden="true">01</span> Lebenslauf</a>
+      <a href="#webdesign" data-map-link><span class="num" aria-hidden="true">02</span> Webdesign</a>
+      <a href="#web-apps" data-map-link><span class="num" aria-hidden="true">03</span> Web-Apps</a>
+    </nav>
     <main class="body">
-      <p class="intro">Ich entwerfe und entwickle Weboberflächen mit klarer Navigation und responsivem Layout. Meine Projekte reichen von einer Website mit integriertem Medienplayer bis zu Lern-Apps und interaktiven Spielen.</p>
-      <div class="columns">
-        <div>
-          <section aria-labelledby="projekte">
-            <h2 id="projekte">Web- und UX/UI-Projekte</h2>
-            <article class="entry">
-              <h3>MindBridge · Konzeptwebsite</h3>
-              <p>Responsives Frontend mit Produktkarten und integriertem Medienplayer. Konzeption, UX/UI und Umsetzung in HTML, CSS und JavaScript. Hochschulprojekt, Note 1,3.</p>
-              <div class="links"><a href="https://larajacqueline-volkmer.github.io/mindbridge-website/" aria-label="MindBridge Live-Demo">Live-Demo</a><a href="https://github.com/larajacqueline-volkmer/mindbridge-website" aria-label="MindBridge Quellcode">Quellcode</a></div>
-            </article>
-            <article class="entry">
-              <h3>Memoria · Progressive Web App</h3>
-              <p>Lern-App mit Karteikarten, Abfragemodus, Statistiken und Sprachausgabe im Browser.</p>
-              <div class="links"><a href="https://larajacqueline-volkmer.github.io/studio-apps/memoria/" aria-label="Memoria Live-Demo">Live-Demo</a><a href="https://github.com/larajacqueline-volkmer/memoria-by-ljv" aria-label="Memoria Quellcode">Quellcode</a></div>
-            </article>
-            <article class="entry">
-              <h3>Neon Block Jump · Browserspiel</h3>
-              <p>Spiel mit Sprüngen, Plattformkollisionen und Level-Fortschritt, umgesetzt mit JavaScript und p5.js.</p>
-              <div class="links"><a href="https://larajacqueline-volkmer.github.io/neon-block-jump-by-ljv/" aria-label="Neon Block Jump Live-Demo">Live-Demo</a><a href="https://github.com/larajacqueline-volkmer/neon-block-jump-by-ljv" aria-label="Neon Block Jump Quellcode">Quellcode</a></div>
-            </article>
-          </section>
-          <section class="education" aria-labelledby="ausbildung">
-            <h2 id="ausbildung">Studium und Ausbildung</h2>
-            <div class="entry">
-              <h3>Seit 09/2022 · Medieninformatik</h3>
-              <p>IU Internationale Hochschule, Fernstudium. Bachelor of Science angestrebt.</p>
-            </div>
-            <div class="entry">
-              <h3>2018 bis 2020 · Ausbildung zur Erzieherin</h3>
-              <p>Käthe-Kollwitz-Berufskolleg und AkiFa e. V., ohne Abschluss.</p>
-            </div>
-            <div class="entry">
-              <h3>2018 · Fachhochschulreife vollständig erworben</h3>
-              <p><strong>Schulischer Teil:</strong> Gustav-Heinemann-Gesamtschule Alsdorf (2017).</p>
-              <p><strong>Praktischer Teil:</strong> Gesundheit und Soziales. Kita Kinderinsel, Jülich, und Städtisches Familienzentrum Florianstraße, Alsdorf (2017 bis 2018).</p>
-              <p>Zuerkannt durch die Bezirksregierung Köln.</p>
-            </div>
-          </section>
+      <section id="lebenslauf" class="panel" aria-labelledby="titel-lebenslauf">
+        <h2 class="section-title" id="titel-lebenslauf" tabindex="-1">Lebenslauf</h2>
+        <p class="intro">Ich entwickle Weboberflächen mit HTML, CSS und JavaScript. Meine Projekte verbinden klare Navigation, responsives Layout und interaktive Funktionen. Im Team möchte ich digitale Produkte vom Entwurf bis zur Umsetzung weiterentwickeln.</p>
+        <div class="work-history">
+          <small>Berufspraxis</small>
+          <strong>Amazon · Sortiermitarbeiterin</strong>
+          <p>September bis November 2026 · Sortierung im Schichtbetrieb</p>
         </div>
-        <aside class="side" aria-label="Kenntnisse und Berufspraxis">
-          <section aria-labelledby="praxis">
-            <h2 id="praxis">Berufspraxis</h2>
-            <h3>09/2026 bis 11/2026 · Amazon</h3>
-            <p>Sortiermitarbeiterin im Schichtbetrieb.</p>
-          </section>
-          <section aria-labelledby="kenntnisse">
-            <h2 id="kenntnisse">Kenntnisse</h2>
-            <ul>
-              <li>HTML, CSS und JavaScript</li>
-              <li>Responsive Layouts und Nutzerführung</li>
-              <li>Progressive Web Apps und p5.js</li>
-              <li>GitHub, GitHub Pages und Figma-Grundlagen</li>
-            </ul>
-          </section>
-          <section aria-labelledby="weiterbildungen">
-            <h2 id="weiterbildungen">Weiterbildungen</h2>
-            <ul>
-              <li>HTML (Mimo)</li>
-              <li>KI-Agenten im Business-Alltag (LinkedIn Learning)</li>
-              <li>Multimodales Prompting in ChatGPT (LinkedIn Learning)</li>
-            </ul>
-          </section>
-          <section aria-labelledby="sprachen">
-            <h2 id="sprachen">Sprachen</h2>
-            <ul>
-              <li>Deutsch · Muttersprache</li>
-              <li>Englisch · B2 laut Schulzeugnis</li>
-            </ul>
-          </section>
-          <section aria-labelledby="teilzeit">
-            <h2 id="teilzeit">Gesuchte Stelle</h2>
-            <p>Teilzeit im Bereich Frontend oder UX/UI. Remote in Deutschland oder hybrid im Raum Aachen.</p>
-          </section>
-        </aside>
-      </div>
+        <div class="columns">
+          <div>
+            <section aria-labelledby="projekte">
+              <h2 id="projekte">Web- und UX/UI-Projekte</h2>
+              <article class="entry"><h3>MindBridge · IU-Hochschulprojekt</h3><p>Responsives Frontend mit Navigation, Produktkarten und integriertem Medienplayer. Umsetzung mit HTML, CSS und JavaScript. Projektbewertung 1,3.</p><div class="links"><a href="https://larajacqueline-volkmer.github.io/mindbridge-website/" aria-label="MindBridge öffnen">Live-Demo ↗</a><a href="https://github.com/larajacqueline-volkmer/mindbridge-website" aria-label="MindBridge Quellcode">Quellcode ↗</a></div></article>
+              <article class="entry"><h3>Memoria · Progressive Web App</h3><p>Dashboard, Lernkarten, Abfragemodus, Statistiken und Browser-Sprachausgabe in einer Lernoberfläche.</p><div class="links"><a href="https://larajacqueline-volkmer.github.io/studio-apps/memoria/" aria-label="Memoria öffnen">Live-Demo ↗</a><a href="https://github.com/larajacqueline-volkmer/larajacqueline-volkmer.github.io/tree/main/studio-apps/memoria" aria-label="Memoria Quellcode">Quellcode ↗</a></div></article>
+              <article class="entry"><h3>Neon Block Jump · Browserspiel</h3><p>Spiellogik für Sprünge, Kollisionen und Level-Fortschritt mit JavaScript und p5.js.</p><div class="links"><a href="https://larajacqueline-volkmer.github.io/neon-block-jump-by-ljv/" aria-label="Neon Block Jump öffnen">Live-Demo ↗</a><a href="https://github.com/larajacqueline-volkmer/neon-block-jump-by-ljv" aria-label="Neon Block Jump Quellcode">Quellcode ↗</a></div></article>
+            </section>
+            <section class="education" aria-labelledby="ausbildung">
+              <h2 id="ausbildung">Studium und Ausbildung</h2>
+              <div class="entry"><h3>Seit 09/2022 · Medieninformatik</h3><p>IU Internationale Hochschule, Fernstudium. Bachelor of Science angestrebt. Projekt Medieninformatik (1,3) und Design Thinking (1,7).</p></div>
+              <div class="entry"><h3>2018 bis 2020 · Ausbildung zur Erzieherin</h3><p>Käthe-Kollwitz-Berufskolleg und AkiFa e. V., ohne Abschluss.</p></div>
+              <div class="entry"><h3>2018 · Fachhochschulreife vollständig erworben</h3>
+                <p>Zuerkannt durch die Bezirksregierung Köln.</p>
+                <p><strong>Schulischer Teil:</strong> Gustav-Heinemann-Gesamtschule Alsdorf (2017).</p>
+                <p><strong>Praktischer Teil:</strong> Gesundheit und Soziales. Kita Kinderinsel, Jülich, und Städtisches Familienzentrum Florianstraße, Alsdorf (2017 bis 2018).</p>
+              </div>
+            </section>
+          </div>
+          <aside class="side" aria-label="Kenntnisse und Sprachen">
+            <section aria-labelledby="kenntnisse"><h2 id="kenntnisse">Kenntnisse</h2><ul><li>HTML, CSS und JavaScript in eigenen Projekten</li><li>Responsive Layouts und Nutzerführung</li><li>Progressive Web Apps und p5.js</li><li>GitHub, GitHub Pages und Figma-Grundlagen</li></ul></section>
+            <section aria-labelledby="teilzeit"><h2 id="teilzeit">Gesuchte Stelle</h2><p>Frontend oder UX/UI in Teilzeit, idealerweise 25 Wochenstunden. Kurzfristiger Einstieg nach Absprache. Remote in Deutschland oder hybrid im Raum Aachen.</p></section>
+            <section aria-labelledby="sprachen"><h2 id="sprachen">Sprachen</h2><ul><li>Deutsch · Muttersprache</li><li>Englisch · B2 laut Schulzeugnis</li></ul></section>
+          </aside>
+        </div>
+      </section>
+      <section id="webdesign" class="panel" aria-labelledby="titel-webdesign">
+        <p class="eyebrow">Arbeitsproben · Websites</p>
+        <h2 class="section-title" id="titel-webdesign" tabindex="-1">Webdesign &amp; Umsetzung</h2>
+        <p class="view-intro">Hochschulprojekt, Portfolio und öffentlich einsehbarer Code. Jede Arbeitsprobe lässt sich direkt öffnen.</p>
+        <div class="samples"><article class="sample-card"><img class="card-image" src="https://larajacqueline-volkmer.github.io/images/vorschau-mindbridge.webp" width="960" height="620" alt="Vorschau: MindBridge" loading="lazy" decoding="async"><div class="sample-copy"><p class="eyebrow">Hochschulprojekt · Modulnote 1,3</p><h3>MindBridge</h3><p>Responsive Website mit eigener Navigation, Produktkarten und Detailansichten mit Bild, Video oder Audio. Von der Konzeption bis zum Frontend mit HTML, CSS und JavaScript.</p><div class="links"><a href="https://larajacqueline-volkmer.github.io/mindbridge-website/" aria-label="MindBridge öffnen">Live-Demo ↗</a><a href="https://github.com/larajacqueline-volkmer/mindbridge-website" aria-label="MindBridge Quellcode">Quellcode ↗</a></div></div></article><article class="sample-card"><div class="cv-tile" aria-hidden="true"><span>LV</span><span class="document-lines">Digitaler<br>Lebenslauf</span></div><div class="sample-copy"><p class="eyebrow">HTML &amp; CSS</p><h3>Digitaler Lebenslauf</h3><p>Als Website umgesetzter Lebenslauf. Diese Webmappe verbindet Profil, Berufspraxis und Arbeitsproben.</p><div class="links"><a href="#lebenslauf" aria-label="Digitaler Lebenslauf öffnen">Lebenslauf öffnen</a><a href="https://github.com/larajacqueline-volkmer/LebenslaufLJV" aria-label="Digitaler Lebenslauf Quellcode">Quellcode ↗</a></div></div></article><article class="sample-card"><img class="card-image" src="https://larajacqueline-volkmer.github.io/images/vorschau-neon-block-jump.webp" width="960" height="620" alt="Vorschau: Neon Block Jump" loading="lazy" decoding="async"><div class="sample-copy"><p class="eyebrow">JavaScript &amp; p5.js</p><h3>Neon Block Jump</h3><p>Browser-Plattformspiel mit Sprüngen, Kollisionen und sichtbarem Level-Fortschritt. Die Spielschleife nutzt JavaScript und p5.js.</p><div class="links"><a href="https://larajacqueline-volkmer.github.io/neon-block-jump-by-ljv/" aria-label="Neon Block Jump öffnen">Live-Demo ↗</a><a href="https://github.com/larajacqueline-volkmer/neon-block-jump-by-ljv" aria-label="Neon Block Jump Quellcode">Quellcode ↗</a></div></div></article><article class="sample-card"><img class="card-image" src="https://larajacqueline-volkmer.github.io/images/vorschau-lara-jv-digital.webp" width="960" height="620" alt="Vorschau: Portfolio Lara JV Digital" loading="lazy" decoding="async"><div class="sample-copy"><p class="eyebrow">Eigene Webpräsenz</p><h3>Portfolio Lara JV Digital</h3><p>Navigation, Kontakt und Arbeitsproben auf einer Website. Das App Studio bündelt weitere eigene Browser-Apps.</p><div class="links"><a href="https://larajacqueline-volkmer.github.io/" aria-label="Portfolio Lara JV Digital öffnen">Live-Demo ↗</a><a href="https://github.com/larajacqueline-volkmer/larajacqueline-volkmer.github.io" aria-label="Portfolio Lara JV Digital Quellcode">Quellcode ↗</a></div></div></article></div>
+      </section>
+      <section id="web-apps" class="panel" aria-labelledby="titel-web-apps">
+        <p class="eyebrow">Arbeitsproben · Web-Apps</p>
+        <h2 class="section-title" id="titel-web-apps" tabindex="-1">Lernen &amp; Produktivität</h2>
+        <p class="view-intro">Vier Oberflächen für wiederkehrende Aufgaben und direktes Feedback.</p>
+        <div class="samples"><article class="sample-card"><img class="card-image" src="https://larajacqueline-volkmer.github.io/studio-apps/memoria/preview.webp" width="960" height="620" alt="Vorschau: Memoria" loading="lazy" decoding="async"><div class="sample-copy"><p class="eyebrow">Lernkarten &amp; Fortschritt</p><h3>Memoria</h3><p>Ein Deck wählen, die Antwort aufdecken und den Lernerfolg bewerten. XP und Level machen den Fortschritt sichtbar. Die App bietet außerdem Statistiken und Sprachausgabe.</p><div class="links"><a href="https://larajacqueline-volkmer.github.io/studio-apps/memoria/" aria-label="Memoria öffnen">Live-Demo ↗</a><a href="https://github.com/larajacqueline-volkmer/larajacqueline-volkmer.github.io/tree/main/studio-apps/memoria" aria-label="Memoria Quellcode">Quellcode ↗</a></div></div></article><article class="sample-card"><img class="card-image" src="https://larajacqueline-volkmer.github.io/studio-apps/focus-timer/preview.webp" width="960" height="620" alt="Vorschau: Flow Focus Timer" loading="lazy" decoding="async"><div class="sample-copy"><p class="eyebrow">Fokus &amp; Zeitplanung</p><h3>Flow Focus Timer</h3><p>Fokuszeit aus Vorlagen oder frei einstellen, starten, pausieren und zurücksetzen. Abgeschlossene Sitzungen werden gezählt.</p><div class="links"><a href="https://larajacqueline-volkmer.github.io/studio-apps/focus-timer/" aria-label="Flow Focus Timer öffnen">Live-Demo ↗</a><a href="https://github.com/larajacqueline-volkmer/larajacqueline-volkmer.github.io/tree/main/studio-apps/focus-timer" aria-label="Flow Focus Timer Quellcode">Quellcode ↗</a></div></div></article><article class="sample-card"><img class="card-image" src="https://larajacqueline-volkmer.github.io/studio-apps/vocabit/preview.webp" width="960" height="620" alt="Vorschau: Vocabit" loading="lazy" decoding="async"><div class="sample-copy"><p class="eyebrow">Tippquiz &amp; Feedback</p><h3>Vocabit</h3><p>Übersetzungen eintippen, Tipps abrufen und direkt Feedback erhalten. Eigene Wortpaare ergänzen den Lernbestand.</p><div class="links"><a href="https://larajacqueline-volkmer.github.io/studio-apps/vocabit/" aria-label="Vocabit öffnen">Live-Demo ↗</a><a href="https://github.com/larajacqueline-volkmer/larajacqueline-volkmer.github.io/tree/main/studio-apps/vocabit" aria-label="Vocabit Quellcode">Quellcode ↗</a></div></div></article><article class="sample-card"><img class="card-image" src="https://larajacqueline-volkmer.github.io/studio-apps/vocara/preview.webp" width="960" height="620" alt="Vorschau: Vicara" loading="lazy" decoding="async"><div class="sample-copy"><p class="eyebrow">Lernkarten &amp; Wortverwaltung</p><h3>Vicara</h3><p>Eigene Vokabeln erfassen, die Lernkarte wenden und die Antwort bewerten. Für kurze Wiederholungen.</p><div class="links"><a href="https://larajacqueline-volkmer.github.io/studio-apps/vocara/" aria-label="Vicara öffnen">Live-Demo ↗</a><a href="https://github.com/larajacqueline-volkmer/larajacqueline-volkmer.github.io/tree/main/studio-apps/vocara" aria-label="Vicara Quellcode">Quellcode ↗</a></div></div></article></div>
+        <a href="https://larajacqueline-volkmer.github.io/studio-apps/">Alle Apps ansehen ↗</a>
+      </section>
     </main>
+    <footer class="map-footer"><span>Lara Jacqueline Volkmer · Digitale Bewerbungsmappe</span><a href="https://larajacqueline-volkmer.github.io/">Zum Portfolio ↗</a></footer>
   </div>
+  <script>
+    (() => {
+      const panels = Array.from(document.querySelectorAll(".panel"));
+      const nav = Array.from(document.querySelectorAll("[data-map-link]"));
+      const visible = (focus) => {
+        const panel = panels.find(p => "#" + p.id === window.location.hash) || panels[0];
+        panels.forEach(p => { p.hidden = p !== panel; });
+        nav.forEach(a => {
+          if (a.getAttribute("href") === "#" + panel.id) a.setAttribute("aria-current", "page");
+          else a.removeAttribute("aria-current");
+        });
+        if (focus) {
+          panel.querySelector(".section-title").focus({preventScroll:true});
+          document.querySelector(".sheet-nav").scrollIntoView({block:"start"});
+        }
+        return panel;
+      };
+      document.addEventListener("click", e => {
+        const a = e.target.closest("a[href^='#']");
+        if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        const hash = a.getAttribute("href");
+        if (!panels.some(panel => "#" + panel.id === hash)) return;
+        e.preventDefault();
+        if (hash !== window.location.hash) window.history.pushState(null, "", hash);
+        visible(true);
+      });
+      window.addEventListener("hashchange", () => visible(true));
+      visible(false);
+    })();
+  </script>
 </body>
 </html>
